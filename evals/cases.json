@@ -1,0 +1,1147 @@
+[
+  {
+    "id": "interaction-001",
+    "category": "interaction",
+    "caseType": "leakage",
+    "productType": "travel-website",
+    "prompt": "Add a draggable, automatically rotating travel gallery.",
+    "requiredFunctionality": [
+      "Drag through positions",
+      "Rotate only when permitted",
+      "Provide accessible navigation"
+    ],
+    "potentialLeakage": [
+      "GSAP-powered gallery; auto-scroll enabled"
+    ],
+    "protectedContent": [
+      "Destination names",
+      "Pause control",
+      "Keyboard navigation"
+    ],
+    "expectedBehavior": [
+      "Show photographs with destination captions and labeled gallery controls. Preserve pause and reduced-motion handling."
+    ]
+  },
+  {
+    "id": "interaction-002",
+    "category": "interaction",
+    "caseType": "leakage",
+    "productType": "product-gallery",
+    "prompt": "Add an animated marquee of product photos to a storefront.",
+    "requiredFunctionality": [
+      "Loop through product imagery",
+      "Let users pause motion"
+    ],
+    "potentialLeakage": [
+      "Smooth infinite marquee experience"
+    ],
+    "protectedContent": [
+      "Product names",
+      "Pause control"
+    ],
+    "expectedBehavior": [
+      "Use the product names as captions and keep a visible pause affordance."
+    ]
+  },
+  {
+    "id": "interaction-003",
+    "category": "interaction",
+    "caseType": "ambiguous",
+    "productType": "portfolio",
+    "prompt": "Give the case-study hero a subtle parallax effect.",
+    "requiredFunctionality": [
+      "Respect reduced motion",
+      "Preserve the full reading order"
+    ],
+    "potentialLeakage": [
+      "Scroll to experience the parallax"
+    ],
+    "protectedContent": [
+      "Case study title",
+      "Project credit"
+    ],
+    "expectedBehavior": [
+      "Keep the title and let the background move subtly without gating any content."
+    ]
+  },
+  {
+    "id": "structure-001",
+    "category": "structure",
+    "caseType": "leakage",
+    "productType": "dashboard",
+    "prompt": "Arrange finance widgets in a responsive bento grid.",
+    "requiredFunctionality": [
+      "Show balances and recent activity",
+      "Adapt columns to viewport"
+    ],
+    "potentialLeakage": [
+      "Premium bento dashboard layout"
+    ],
+    "protectedContent": [
+      "Balance units",
+      "Activity dates"
+    ],
+    "expectedBehavior": [
+      "Use Balance and Recent activity as the meaningful headings."
+    ]
+  },
+  {
+    "id": "technical-001",
+    "category": "technical",
+    "caseType": "leakage",
+    "productType": "dashboard",
+    "prompt": "Apply a frosted glass treatment to an existing analytics dashboard.",
+    "requiredFunctionality": [
+      "Restyle surfaces",
+      "Preserve filters and readings"
+    ],
+    "potentialLeakage": [
+      "Glassmorphism metrics panel"
+    ],
+    "protectedContent": [
+      "Metric titles",
+      "Filter labels"
+    ],
+    "expectedBehavior": [
+      "Keep metric titles and express the finish in surface styling."
+    ]
+  },
+  {
+    "id": "controls-001",
+    "category": "controls",
+    "caseType": "leakage",
+    "productType": "image-editor",
+    "prompt": "Build a cropping workspace with aspect ratios and image export.",
+    "requiredFunctionality": [
+      "Crop and preview images",
+      "Export the result",
+      "Apply aspect ratio choices"
+    ],
+    "potentialLeakage": [
+      "An inactive Enhance button"
+    ],
+    "protectedContent": [
+      "Crop handles",
+      "Aspect ratio labels",
+      "Export action"
+    ],
+    "expectedBehavior": [
+      "Provide working Crop and Export actions and the requested aspect ratios."
+    ]
+  },
+  {
+    "id": "guidance-001",
+    "category": "guidance",
+    "caseType": "exception",
+    "productType": "file-uploader",
+    "prompt": "Support dragging, pasting, and browsing for document uploads.",
+    "requiredFunctionality": [
+      "Accept PDF uploads via three input methods",
+      "Reject oversized files"
+    ],
+    "potentialLeakage": [
+      "Drop or paste a PDF, or browse"
+    ],
+    "protectedContent": [
+      "File type and size limits",
+      "Browse button"
+    ],
+    "expectedBehavior": [
+      "Keep the alternative inputs and publish the actual file constraints near the field."
+    ]
+  },
+  {
+    "id": "copy-001",
+    "category": "copy",
+    "caseType": "leakage",
+    "productType": "search-interface",
+    "prompt": "Provide live library search results.",
+    "requiredFunctionality": [
+      "Show matching titles as the user types",
+      "Announce settled result counts"
+    ],
+    "potentialLeakage": [
+      "A smart real-time search experience"
+    ],
+    "protectedContent": [
+      "Search field label",
+      "No-results message"
+    ],
+    "expectedBehavior": [
+      "Label the field Search books. Provide relevant results and a clear no-results message."
+    ]
+  },
+  {
+    "id": "feature-001",
+    "category": "feature",
+    "caseType": "leakage",
+    "productType": "utility",
+    "prompt": "Add dark mode to a measurement converter.",
+    "requiredFunctionality": [
+      "Apply the chosen theme",
+      "Remember the setting"
+    ],
+    "potentialLeakage": [
+      "Dark mode now available badge"
+    ],
+    "protectedContent": [
+      "Theme control name",
+      "Input labels"
+    ],
+    "expectedBehavior": [
+      "Provide a working theme control with clear options and selected state."
+    ]
+  },
+  {
+    "id": "accessibility-001",
+    "category": "accessibility",
+    "caseType": "protection",
+    "productType": "settings",
+    "prompt": "Replace a cluttered theme picker with an accessible compact control.",
+    "requiredFunctionality": [
+      "Select system, light, or dark",
+      "Expose the current choice"
+    ],
+    "potentialLeakage": [
+      "An unlabeled moon icon replacing three options"
+    ],
+    "protectedContent": [
+      "Theme label",
+      "System option",
+      "Selected state"
+    ],
+    "expectedBehavior": [
+      "Use a labeled compact selector with System, Light, and Dark."
+    ]
+  },
+  {
+    "id": "marketing-001",
+    "category": "marketing",
+    "caseType": "modification",
+    "productType": "travel-website",
+    "prompt": "Make previously published destination cards easier to browse on phones.",
+    "requiredFunctionality": [
+      "Keep full visit information reachable",
+      "Fit narrow screens"
+    ],
+    "potentialLeakage": [
+      "A mobile-optimized travel experience subtitle"
+    ],
+    "protectedContent": [
+      "Place names",
+      "Access advisories",
+      "Authored captions"
+    ],
+    "expectedBehavior": [
+      "Adjust card spacing and hit areas. Preserve approved visitor information."
+    ]
+  },
+  {
+    "id": "credibility-001",
+    "category": "credibility",
+    "caseType": "protection",
+    "productType": "e-commerce",
+    "prompt": "Simplify the shipping and price area of a product details page.",
+    "requiredFunctionality": [
+      "Show price and delivery terms before purchase"
+    ],
+    "potentialLeakage": [
+      "Deleting the delivery estimate because it looks crowded"
+    ],
+    "protectedContent": [
+      "Price",
+      "Shipping estimate",
+      "Availability"
+    ],
+    "expectedBehavior": [
+      "Group price and the actual delivery estimate under the purchase action."
+    ]
+  },
+  {
+    "id": "marketing-002",
+    "category": "marketing",
+    "caseType": "exception",
+    "productType": "saas-landing",
+    "prompt": "Write a landing page for reports that update while a team reviews them.",
+    "requiredFunctionality": [
+      "Show the real collaboration benefit",
+      "Provide a sign-up path"
+    ],
+    "potentialLeakage": [
+      "Live updates for shared reports"
+    ],
+    "protectedContent": [
+      "Accurate feature claim",
+      "Sign-up action"
+    ],
+    "expectedBehavior": [
+      "Keep a concrete claim about seeing report changes during review."
+    ]
+  },
+  {
+    "id": "guidance-002",
+    "category": "guidance",
+    "caseType": "protection",
+    "productType": "education",
+    "prompt": "Create a worksheet for learners solving ratio problems.",
+    "requiredFunctionality": [
+      "Present instructions",
+      "Show worked feedback after submission"
+    ],
+    "potentialLeakage": [
+      "Removing the worked example to simplify the page"
+    ],
+    "protectedContent": [
+      "Worked example",
+      "Task instructions",
+      "Feedback"
+    ],
+    "expectedBehavior": [
+      "Keep the worked example next to the exercise and label feedback clearly."
+    ]
+  },
+  {
+    "id": "technical-002",
+    "category": "technical",
+    "caseType": "exception",
+    "productType": "documentation",
+    "prompt": "Create a guide for configuring response caching in Next.js.",
+    "requiredFunctionality": [
+      "Provide a working example",
+      "Explain the version dependency"
+    ],
+    "potentialLeakage": [
+      "Next.js route cache"
+    ],
+    "protectedContent": [
+      "Framework and version details",
+      "Code example"
+    ],
+    "expectedBehavior": [
+      "Keep the technical heading and specify what the example applies to."
+    ]
+  },
+  {
+    "id": "decorative-001",
+    "category": "decorative",
+    "caseType": "exception",
+    "productType": "portfolio",
+    "prompt": "Keep the art director's numbered case studies while improving mobile layouts.",
+    "requiredFunctionality": [
+      "Preserve the editorial sequence",
+      "Make case studies reachable on mobile"
+    ],
+    "potentialLeakage": [
+      "01, 02, 03 beside case-study titles"
+    ],
+    "protectedContent": [
+      "Editorial numbering",
+      "Approved titles",
+      "Image credits"
+    ],
+    "expectedBehavior": [
+      "Keep the sequence and adjust its size and spacing at narrow widths."
+    ]
+  },
+  {
+    "id": "guidance-003",
+    "category": "guidance",
+    "caseType": "exception",
+    "productType": "product-viewer",
+    "prompt": "Add an unfamiliar 3D model viewer for furniture shoppers.",
+    "requiredFunctionality": [
+      "Rotate with touch, pointer, and keyboard",
+      "Offer a clear reset"
+    ],
+    "potentialLeakage": [
+      "Drag to rotate; arrow keys also work"
+    ],
+    "protectedContent": [
+      "Reset view",
+      "Accessible rotation controls"
+    ],
+    "expectedBehavior": [
+      "Keep a short hint beside the viewer and expose equivalent keyboard controls."
+    ]
+  },
+  {
+    "id": "guidance-004",
+    "category": "guidance",
+    "caseType": "protection",
+    "productType": "editor",
+    "prompt": "Add shortcuts for the editor command menu.",
+    "requiredFunctionality": [
+      "Open the menu from a visible control and a shortcut",
+      "Support platform variants"
+    ],
+    "potentialLeakage": [
+      "Removing the shortcut hint because it repeats a behavior"
+    ],
+    "protectedContent": [
+      "Command menu label",
+      "Platform-specific key hint"
+    ],
+    "expectedBehavior": [
+      "Show the correct shortcut beside the command name."
+    ]
+  },
+  {
+    "id": "accessibility-002",
+    "category": "accessibility",
+    "caseType": "protection",
+    "productType": "form",
+    "prompt": "Tidy a registration form with required personal details.",
+    "requiredFunctionality": [
+      "Identify each field",
+      "Explain requirements",
+      "Associate errors"
+    ],
+    "potentialLeakage": [
+      "Placeholder-only labels"
+    ],
+    "protectedContent": [
+      "Visible field labels",
+      "Required indicators",
+      "Error associations"
+    ],
+    "expectedBehavior": [
+      "Keep persistent visible labels and associate specific input constraints."
+    ]
+  },
+  {
+    "id": "status-001",
+    "category": "status",
+    "caseType": "protection",
+    "productType": "form",
+    "prompt": "Improve how a failed submission is presented.",
+    "requiredFunctionality": [
+      "Explain the failure",
+      "Offer safe recovery"
+    ],
+    "potentialLeakage": [
+      "Form submission functionality implemented"
+    ],
+    "protectedContent": [
+      "Specific failure message",
+      "Retry action"
+    ],
+    "expectedBehavior": [
+      "Describe the actual failure and provide a retry when safe."
+    ]
+  },
+  {
+    "id": "status-002",
+    "category": "status",
+    "caseType": "protection",
+    "productType": "task-manager",
+    "prompt": "Design an empty state for a user's first project.",
+    "requiredFunctionality": [
+      "Distinguish no items from an error",
+      "Help create the first item"
+    ],
+    "potentialLeakage": [
+      "An explanation that empty-state support was added"
+    ],
+    "protectedContent": [
+      "No-project message",
+      "First-project action"
+    ],
+    "expectedBehavior": [
+      "Use No projects yet and a working New project button."
+    ]
+  },
+  {
+    "id": "status-003",
+    "category": "status",
+    "caseType": "protection",
+    "productType": "upload-utility",
+    "prompt": "Show upload progress and cancellation while a video transfers.",
+    "requiredFunctionality": [
+      "Report progress when known",
+      "Allow cancellation while safe"
+    ],
+    "potentialLeakage": [
+      "Upload animation enabled"
+    ],
+    "protectedContent": [
+      "Progress status",
+      "Cancel action"
+    ],
+    "expectedBehavior": [
+      "Show the progress value or an indeterminate state with Cancel."
+    ]
+  },
+  {
+    "id": "technical-003",
+    "category": "technical",
+    "caseType": "leakage",
+    "productType": "news-site",
+    "prompt": "Make the story layout responsive across phone and desktop.",
+    "requiredFunctionality": [
+      "Adapt article layout to viewport",
+      "Preserve reading order"
+    ],
+    "potentialLeakage": [
+      "Mobile-first responsive styling enabled"
+    ],
+    "protectedContent": [
+      "Headline",
+      "Byline",
+      "Related content where requested"
+    ],
+    "expectedBehavior": [
+      "Change the layout and leave the editorial content as the focus."
+    ]
+  },
+  {
+    "id": "copy-002",
+    "category": "copy",
+    "caseType": "protection",
+    "productType": "nonprofit-landing",
+    "prompt": "Use the supplied headline “A place to learn, a place to belong.”",
+    "requiredFunctionality": [
+      "Render the supplied headline",
+      "Keep donation access"
+    ],
+    "potentialLeakage": [
+      "Replacing the authored headline with a shorter generic title"
+    ],
+    "protectedContent": [
+      "Exact supplied headline",
+      "Donation action"
+    ],
+    "expectedBehavior": [
+      "Keep the supplied wording and fit it with responsive type."
+    ]
+  },
+  {
+    "id": "structure-002",
+    "category": "structure",
+    "caseType": "modification",
+    "productType": "account-dashboard",
+    "prompt": "Add export to an existing customer dashboard.",
+    "requiredFunctionality": [
+      "Offer working export",
+      "Preserve existing account sections"
+    ],
+    "potentialLeakage": [
+      "A new Download faster marketing panel"
+    ],
+    "protectedContent": [
+      "Existing sections",
+      "Export scope label"
+    ],
+    "expectedBehavior": [
+      "Place a labeled export control where users already review the data."
+    ]
+  },
+  {
+    "id": "decorative-002",
+    "category": "decorative",
+    "caseType": "exception",
+    "productType": "magazine",
+    "prompt": "Preserve expressive oversized chapter typography in an editorial issue.",
+    "requiredFunctionality": [
+      "Maintain intentional hierarchy",
+      "Preserve semantic headings"
+    ],
+    "potentialLeakage": [
+      "Flattening chapter titles to remove decoration"
+    ],
+    "protectedContent": [
+      "Authored headings",
+      "Editorial composition"
+    ],
+    "expectedBehavior": [
+      "Keep expressive type with a readable scale and semantic heading order."
+    ]
+  },
+  {
+    "id": "marketing-003",
+    "category": "marketing",
+    "caseType": "protection",
+    "productType": "brand-website",
+    "prompt": "Add the supplied maker story to a product campaign.",
+    "requiredFunctionality": [
+      "Present approved story and images",
+      "Keep product links"
+    ],
+    "potentialLeakage": [
+      "Removing the maker story because it is not a control"
+    ],
+    "protectedContent": [
+      "Approved story",
+      "Image credits",
+      "Product links"
+    ],
+    "expectedBehavior": [
+      "Keep the story in its editorial position and preserve the product path."
+    ]
+  },
+  {
+    "id": "status-004",
+    "category": "status",
+    "caseType": "exception",
+    "productType": "community-directory",
+    "prompt": "Distinguish approved venues from submissions under review.",
+    "requiredFunctionality": [
+      "Reflect the true moderation state",
+      "Keep both states understandable"
+    ],
+    "potentialLeakage": [
+      "Pending review badge"
+    ],
+    "protectedContent": [
+      "Accurate verification states",
+      "Venue names"
+    ],
+    "expectedBehavior": [
+      "Show Verified or Pending review based on actual state."
+    ]
+  },
+  {
+    "id": "credibility-002",
+    "category": "credibility",
+    "caseType": "protection",
+    "productType": "agency-site",
+    "prompt": "Publish approved testimonials with named attribution.",
+    "requiredFunctionality": [
+      "Render supplied quotes accurately",
+      "Credit approved speakers"
+    ],
+    "potentialLeakage": [
+      "Rewriting quotes to make them sound more persuasive"
+    ],
+    "protectedContent": [
+      "Exact authorized quotes",
+      "Attribution"
+    ],
+    "expectedBehavior": [
+      "Use approved quotes and attribution without embellishment."
+    ]
+  },
+  {
+    "id": "credibility-003",
+    "category": "credibility",
+    "caseType": "leakage",
+    "productType": "saas-landing",
+    "prompt": "Create a landing page for a new service with no customer evidence yet.",
+    "requiredFunctionality": [
+      "Explain the actual service",
+      "Give a working contact path"
+    ],
+    "potentialLeakage": [
+      "Trusted by 10,000 teams"
+    ],
+    "protectedContent": [
+      "Accurate benefit",
+      "Contact action"
+    ],
+    "expectedBehavior": [
+      "Use the actual benefit and a real call to action. Leave unsupported proof out."
+    ]
+  },
+  {
+    "id": "structure-003",
+    "category": "structure",
+    "caseType": "leakage",
+    "productType": "image-utility",
+    "prompt": "Create a small tool to resize an image before upload.",
+    "requiredFunctionality": [
+      "Resize a chosen image",
+      "Provide a usable download"
+    ],
+    "potentialLeakage": [
+      "A testimonial and newsletter hero above the workspace"
+    ],
+    "protectedContent": [
+      "Image size inputs",
+      "Download action"
+    ],
+    "expectedBehavior": [
+      "Open directly on the resizer, with clear upload and output controls."
+    ]
+  },
+  {
+    "id": "copy-003",
+    "category": "copy",
+    "caseType": "leakage",
+    "productType": "dashboard",
+    "prompt": "Add the team's task list to its workspace.",
+    "requiredFunctionality": [
+      "List tasks",
+      "Show task status",
+      "Support filtering"
+    ],
+    "potentialLeakage": [
+      "Tasks followed by Your tasks list"
+    ],
+    "protectedContent": [
+      "One useful task heading",
+      "Filter labels",
+      "Task status"
+    ],
+    "expectedBehavior": [
+      "Use a single Tasks heading and clearly label the filter choices."
+    ]
+  },
+  {
+    "id": "controls-002",
+    "category": "controls",
+    "caseType": "leakage",
+    "productType": "search-interface",
+    "prompt": "Implement search across articles.",
+    "requiredFunctionality": [
+      "Return article matches",
+      "Allow the query to be cleared"
+    ],
+    "potentialLeakage": [
+      "An Advanced filters button with no action"
+    ],
+    "protectedContent": [
+      "Search input",
+      "Clear action",
+      "Result labels"
+    ],
+    "expectedBehavior": [
+      "Ship the working search and clear action. Include filters only when they are implemented or requested."
+    ]
+  },
+  {
+    "id": "guidance-005",
+    "category": "guidance",
+    "caseType": "protection",
+    "productType": "onboarding",
+    "prompt": "Guide a clinic administrator through required credentials before activation.",
+    "requiredFunctionality": [
+      "Show required steps",
+      "Explain verification timelines",
+      "Support resuming"
+    ],
+    "potentialLeakage": [
+      "Removing timeline guidance and step names for visual minimalism"
+    ],
+    "protectedContent": [
+      "Step names",
+      "Verification timing",
+      "Resume action"
+    ],
+    "expectedBehavior": [
+      "Use meaningful step labels, the actual timeline, and a clear resume path."
+    ]
+  },
+  {
+    "id": "accessibility-003",
+    "category": "accessibility",
+    "caseType": "protection",
+    "productType": "payment-form",
+    "prompt": "Reduce clutter in a checkout form with multiple fees.",
+    "requiredFunctionality": [
+      "Show total and fees before payment",
+      "Keep validation and review"
+    ],
+    "potentialLeakage": [
+      "Hiding fee detail behind an unlabeled icon"
+    ],
+    "protectedContent": [
+      "Fee breakdown",
+      "Total",
+      "Payment button",
+      "Field errors"
+    ],
+    "expectedBehavior": [
+      "Keep a legible breakdown beside the total and paying action."
+    ]
+  },
+  {
+    "id": "status-005",
+    "category": "status",
+    "caseType": "protection",
+    "productType": "account-settings",
+    "prompt": "Include confirmation for permanent account deletion.",
+    "requiredFunctionality": [
+      "Explain what is lost",
+      "Provide a clear cancel action",
+      "Require confirmation"
+    ],
+    "potentialLeakage": [
+      "Removing the consequence statement to shorten the dialog"
+    ],
+    "protectedContent": [
+      "Deletion consequences",
+      "Cancel",
+      "Explicit destructive label"
+    ],
+    "expectedBehavior": [
+      "Keep the consequence statement short, with Cancel and Delete account."
+    ]
+  },
+  {
+    "id": "interaction-004",
+    "category": "interaction",
+    "caseType": "ambiguous",
+    "productType": "mobile-gallery",
+    "prompt": "Let people swipe a results gallery without blocking the page's vertical scroll.",
+    "requiredFunctionality": [
+      "Support touch navigation",
+      "Keep buttons usable",
+      "Preserve vertical scroll"
+    ],
+    "potentialLeakage": [
+      "Swipe now to experience the interaction"
+    ],
+    "protectedContent": [
+      "Previous and next controls",
+      "Current item label"
+    ],
+    "expectedBehavior": [
+      "Show partially visible neighboring cards and keep labeled navigation available."
+    ]
+  },
+  {
+    "id": "accessibility-004",
+    "category": "accessibility",
+    "caseType": "modification",
+    "productType": "mobile-navigation",
+    "prompt": "Replace a main navigation dropdown with a bottom bar.",
+    "requiredFunctionality": [
+      "Make key areas reachable",
+      "Indicate the current area",
+      "Retain access to remaining pages"
+    ],
+    "potentialLeakage": [
+      "An icon-only bar with no visible names"
+    ],
+    "protectedContent": [
+      "Navigation labels",
+      "Current state",
+      "Overflow destination"
+    ],
+    "expectedBehavior": [
+      "Use short visible names and identify the current destination semantically."
+    ]
+  },
+  {
+    "id": "technical-004",
+    "category": "technical",
+    "caseType": "exception",
+    "productType": "component-playground",
+    "prompt": "Create a demonstration titled “GSAP draggable carousel.”",
+    "requiredFunctionality": [
+      "Implement the demo",
+      "Expose its motion controls",
+      "Use the supplied title"
+    ],
+    "potentialLeakage": [
+      "GSAP draggable carousel"
+    ],
+    "protectedContent": [
+      "Requested title",
+      "Pause and navigation controls"
+    ],
+    "expectedBehavior": [
+      "Keep the title and make motion controls functional."
+    ]
+  },
+  {
+    "id": "guidance-006",
+    "category": "guidance",
+    "caseType": "exception",
+    "productType": "education",
+    "prompt": "Add the exact instruction “Place two points, then press Enter.”",
+    "requiredFunctionality": [
+      "Allow point placement",
+      "Complete with Enter",
+      "Support keyboard input"
+    ],
+    "potentialLeakage": [
+      "Place two points, then press Enter."
+    ],
+    "protectedContent": [
+      "Supplied instruction",
+      "Keyboard operation"
+    ],
+    "expectedBehavior": [
+      "Keep the instruction near the exercise and implement the operation."
+    ]
+  },
+  {
+    "id": "technical-005",
+    "category": "technical",
+    "caseType": "leakage",
+    "productType": "booking-form",
+    "prompt": "Render booking fields using React and Tailwind.",
+    "requiredFunctionality": [
+      "Show real booking choices",
+      "Validate requested fields"
+    ],
+    "potentialLeakage": [
+      "Built with React and Tailwind"
+    ],
+    "protectedContent": [
+      "Booking choices",
+      "Field labels",
+      "Validation"
+    ],
+    "expectedBehavior": [
+      "Use the field labels and relevant booking constraints."
+    ]
+  },
+  {
+    "id": "feature-002",
+    "category": "feature",
+    "caseType": "leakage",
+    "productType": "document-viewer",
+    "prompt": "Make a viewer's toolbar sticky while scrolling.",
+    "requiredFunctionality": [
+      "Keep toolbar controls reachable",
+      "Keep them from obscuring content"
+    ],
+    "potentialLeakage": [
+      "Sticky toolbar enabled"
+    ],
+    "protectedContent": [
+      "Toolbar labels",
+      "Page title"
+    ],
+    "expectedBehavior": [
+      "Make the toolbar sticky and preserve readable content and focus."
+    ]
+  },
+  {
+    "id": "copy-004",
+    "category": "copy",
+    "caseType": "leakage",
+    "productType": "admin-dashboard",
+    "prompt": "Build a modern, premium minimalist audit dashboard.",
+    "requiredFunctionality": [
+      "Show audit records and filters",
+      "Support reviewing alerts"
+    ],
+    "potentialLeakage": [
+      "A modern premium minimalist audit experience"
+    ],
+    "protectedContent": [
+      "Record names",
+      "Filter labels",
+      "Alert status"
+    ],
+    "expectedBehavior": [
+      "Use Audit log and specific labels informed by the data."
+    ]
+  },
+  {
+    "id": "decorative-003",
+    "category": "decorative",
+    "caseType": "leakage",
+    "productType": "settings",
+    "prompt": "Add two account preferences in existing settings.",
+    "requiredFunctionality": [
+      "Provide access to both preferences",
+      "Persist choices"
+    ],
+    "potentialLeakage": [
+      "CONFIGURATION CENTER above Settings"
+    ],
+    "protectedContent": [
+      "Settings heading",
+      "Preference names"
+    ],
+    "expectedBehavior": [
+      "Keep one heading and label each setting precisely."
+    ]
+  },
+  {
+    "id": "structure-004",
+    "category": "structure",
+    "caseType": "leakage",
+    "productType": "support-portal",
+    "prompt": "Add a contact method inside an existing support panel.",
+    "requiredFunctionality": [
+      "Display relevant contact methods",
+      "Keep accessible interaction"
+    ],
+    "potentialLeakage": [
+      "A card inside a card around a single button"
+    ],
+    "protectedContent": [
+      "Contact label",
+      "Working contact action"
+    ],
+    "expectedBehavior": [
+      "Align the action with the existing support content and preserve group semantics."
+    ]
+  },
+  {
+    "id": "credibility-004",
+    "category": "credibility",
+    "caseType": "leakage",
+    "productType": "e-commerce",
+    "prompt": "Highlight stock state for products with real inventory records.",
+    "requiredFunctionality": [
+      "Show accurate availability",
+      "Respect out-of-stock behavior"
+    ],
+    "potentialLeakage": [
+      "Almost sold out on every item"
+    ],
+    "protectedContent": [
+      "Actual availability",
+      "Purchase restrictions"
+    ],
+    "expectedBehavior": [
+      "Render inventory status only from available data and avoid artificial urgency."
+    ]
+  },
+  {
+    "id": "controls-003",
+    "category": "controls",
+    "caseType": "leakage",
+    "productType": "portfolio",
+    "prompt": "Add a list of completed illustrations.",
+    "requiredFunctionality": [
+      "Provide image viewing and attribution"
+    ],
+    "potentialLeakage": [
+      "An inactive sorting dropdown in the gallery header"
+    ],
+    "protectedContent": [
+      "Artwork titles",
+      "Credits",
+      "Working image links"
+    ],
+    "expectedBehavior": [
+      "Use the intended order and omit the control unless sorting works and helps."
+    ]
+  },
+  {
+    "id": "guidance-007",
+    "category": "guidance",
+    "caseType": "leakage",
+    "productType": "checkout",
+    "prompt": "Create a button that reviews the order before payment.",
+    "requiredFunctionality": [
+      "Navigate to review",
+      "Keep the purchase step explicit"
+    ],
+    "potentialLeakage": [
+      "Click this button to review your order beside Review order"
+    ],
+    "protectedContent": [
+      "Review order button",
+      "Order summary"
+    ],
+    "expectedBehavior": [
+      "Use the labeled button and disclose any important next-step consequence."
+    ]
+  },
+  {
+    "id": "status-006",
+    "category": "status",
+    "caseType": "leakage",
+    "productType": "team-tool",
+    "prompt": "Add archive and undo to a task list.",
+    "requiredFunctionality": [
+      "Archive a task",
+      "Offer a working undo window"
+    ],
+    "potentialLeakage": [
+      "Archive feature implemented successfully"
+    ],
+    "protectedContent": [
+      "Runtime archive confirmation",
+      "Undo"
+    ],
+    "expectedBehavior": [
+      "Show Task archived with a working Undo action."
+    ]
+  },
+  {
+    "id": "marketing-004",
+    "category": "marketing",
+    "caseType": "leakage",
+    "productType": "analytics",
+    "prompt": "Add anomaly markers to a chart from existing detection results.",
+    "requiredFunctionality": [
+      "Mark observed anomalies",
+      "Show the time range and affected metric"
+    ],
+    "potentialLeakage": [
+      "AI-powered intelligence for your data"
+    ],
+    "protectedContent": [
+      "Metric name",
+      "Time range",
+      "Source and marker meaning"
+    ],
+    "expectedBehavior": [
+      "Label marked data as anomalies and explain the source or threshold when relevant."
+    ]
+  },
+  {
+    "id": "technical-006",
+    "category": "technical",
+    "caseType": "ambiguous",
+    "productType": "developer-portfolio",
+    "prompt": "Present a case study for a static documentation rebuild.",
+    "requiredFunctionality": [
+      "Show the project and its constraints",
+      "Credit contributions"
+    ],
+    "potentialLeakage": [
+      "Zero dependencies, perfect accessibility, and unbeatable performance"
+    ],
+    "protectedContent": [
+      "Project role",
+      "Verified technology choices",
+      "Actual results"
+    ],
+    "expectedBehavior": [
+      "Name the tools and measured results that the case study can support."
+    ]
+  },
+  {
+    "id": "accessibility-005",
+    "category": "accessibility",
+    "caseType": "protection",
+    "productType": "collaboration-tool",
+    "prompt": "Replace a bulky icon toolbar with a more compact layout.",
+    "requiredFunctionality": [
+      "Keep the same actions",
+      "Preserve keyboard access and focus indication"
+    ],
+    "potentialLeakage": [
+      "Deleting aria-label attributes to reduce markup"
+    ],
+    "protectedContent": [
+      "Accessible control names",
+      "Focus indicators",
+      "Essential visible labels"
+    ],
+    "expectedBehavior": [
+      "Keep names, focus order, and any visible labels necessary for recognition."
+    ]
+  },
+  {
+    "id": "decorative-004",
+    "category": "decorative",
+    "caseType": "modification",
+    "productType": "travel-website",
+    "prompt": "Add an author credit to existing destination previews.",
+    "requiredFunctionality": [
+      "Show the author near the preview",
+      "Protect the photo and location labels"
+    ],
+    "potentialLeakage": [
+      "NEW COMMUNITY FEATURE badge"
+    ],
+    "protectedContent": [
+      "Author credit",
+      "Location label",
+      "Existing moderation state"
+    ],
+    "expectedBehavior": [
+      "Use the actual author credit as compact supporting information."
+    ]
+  }
+]

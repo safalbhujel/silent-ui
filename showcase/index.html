@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Silent UI is an Agent Skill for keeping development instructions out of user interfaces.">
+  <title>Silent UI</title>
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <script>
+    try {
+      const saved = localStorage.getItem("silent-ui-theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="Silent UI home"><span class="mark" aria-hidden="true"></span>silent<span class="slash">/</span>ui</a>
+      <nav aria-label="Main">
+        <a href="#examples">Examples</a>
+        <a href="#playground">Playground</a>
+        <a href="#installation">Install</a>
+        <a href="../README.md">Docs</a>
+        <a data-repository-link hidden>GitHub</a>
+      </nav>
+      <button type="button" class="theme" id="theme" aria-pressed="false"><span aria-hidden="true" class="theme-symbol"></span> Dark mode</button>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <h1 id="intro">Your prompt is not your product<span>.</span></h1>
+        <p>Silent UI helps coding agents build the interface people need without repeating the development brief on screen.</p>
+        <div class="command">
+          <code data-command="local">npx skills add . --skill silent-ui</code>
+          <button type="button" data-copy="local" aria-label="Copy local installation command">Copy</button>
+        </div>
+        <p class="command-note">Run from the Silent UI repository.</p>
+      </div>
+      <figure class="translation" aria-label="A brief for live search becomes a search field and results.">
+        <div class="translation-card translation-brief">
+          <div class="diagram-head"><span class="diagram-dot"></span> Brief</div>
+          <p>Create live search.<br>Filter as people type.</p>
+          <span class="diagram-line" aria-hidden="true"></span>
+        </div>
+        <div class="translation-card translation-product">
+          <div class="diagram-head"><span class="diagram-dot"></span> Interface</div>
+          <div class="mock-input"><span aria-hidden="true" class="search-symbol"></span> Search books</div>
+          <div class="mock-result">The Left Hand of Darkness</div>
+          <div class="mock-result">The Dispossessed</div>
+        </div>
+        <span class="diagram-connector" aria-hidden="true"></span>
+      </figure>
+    </section>
+
+    <section class="section comparison" id="examples" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <h2 id="examples-title">See the difference</h2>
+        <p>Six sample interfaces. Try the controls in either version.</p>
+      </div>
+      <div class="comparison-frame">
+        <div class="comparison-toolbar">
+          <label for="example">Example</label>
+          <select id="example">
+            <option value="gallery">Draggable gallery</option>
+            <option value="dashboard">Dashboard</option>
+            <option value="editor">Image editor</option>
+            <option value="landing">SaaS landing page</option>
+            <option value="portfolio">Portfolio</option>
+            <option value="search">Search interface</option>
+          </select>
+          <fieldset class="segments">
+            <legend class="visually-hidden">Comparison version</legend>
+            <label><input type="radio" name="comparison" value="before">Without Silent UI</label>
+            <label><input type="radio" name="comparison" value="after" checked>With Silent UI</label>
+          </fieldset>
+        </div>
+        <div class="demo-stage" id="demo"></div>
+        <p class="comparison-note" id="comparison-note"></p>
+      </div>
+    </section>
+
+    <section class="section" id="playground" aria-labelledby="playground-title">
+      <div class="section-heading">
+        <h2 id="playground-title">Would you keep it?</h2>
+        <p>Decide what the interface needs, then compare your choice with the reasoning.</p>
+      </div>
+      <div class="playground">
+        <div class="question">
+          <label for="scenario">Scenario</label>
+          <select id="scenario"></select>
+          <p id="question-context"></p>
+          <blockquote id="proposal"></blockquote>
+          <div class="choices" role="group" aria-label="Your decision">
+            <button type="button" data-choice="Keep" aria-pressed="false">Keep</button>
+            <button type="button" data-choice="Refine" aria-pressed="false">Refine</button>
+            <button type="button" data-choice="Remove" aria-pressed="false">Remove</button>
+          </div>
+        </div>
+        <div class="answer" id="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-heading"><h2 id="workflow-title">How it works</h2></div>
+      <ol class="workflow">
+        <li><h3>Understand intent</h3><p>Identify the task, audience, and content they came for.</p></li>
+        <li><h3>Evaluate necessity</h3><p>Give each element a purpose in the actual interface.</p></li>
+        <li><h3>Implement the feature</h3><p>Keep the controls, feedback, and guidance users need.</p></li>
+        <li><h3>Review in context</h3><p>Check the rendered result, including keyboard and mobile use.</p></li>
+      </ol>
+    </section>
+
+    <section class="section installation" id="installation" aria-labelledby="install-title">
+      <div class="section-heading">
+        <h2 id="install-title">Install Silent UI</h2>
+        <p>Run from the Silent UI repository. From another project, use the path to your Silent UI checkout in place of the dot.</p>
+      </div>
+      <div class="install-grid">
+        <div>
+          <h3>Project</h3>
+          <div class="command"><code data-command="local">npx skills add . --skill silent-ui</code><button type="button" data-copy="local" aria-label="Copy project installation command">Copy</button></div>
+        </div>
+        <div>
+          <h3>Global</h3>
+          <div class="command"><code data-command="global">npx skills add . --skill silent-ui -g</code><button type="button" data-copy="global" aria-label="Copy global installation command">Copy</button></div>
+        </div>
+      </div>
+      <p class="usage">Try asking your coding agent <q>Use Silent UI to add a search filter and preserve the existing empty state.</q></p>
+      <p><a href="../README.md">Installation guide and compatibility</a></p>
+      <div class="copy-feedback" id="copy-feedback" role="status"></div>
+      <div class="copy-manual" id="copy-manual" hidden>
+        <label for="copy-field">Copy the selected command manually</label>
+        <input type="text" id="copy-field" readonly>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>Silent UI by safalbhujel</span>
+      <div><a href="../README.md">Docs</a><a href="../evals/README.md">Evaluations</a><a href="../LICENSE">MIT license</a><a data-repository-link hidden>GitHub</a></div>
+    </div>
+  </footer>
+</body>
+</html>
