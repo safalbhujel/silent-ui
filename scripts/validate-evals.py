@@ -16,9 +16,18 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LISTS = ("requiredFunctionality", "potentialLeakage", "protectedContent", "expectedBehavior")
 
 
+def unique_fields(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"Duplicate evaluation field: {key}")
+        fields[key] = value
+    return fields
+
+
 def validate(path: Path, minimum: int = 40) -> list[str]:
     try:
-        cases = json.loads(path.read_text(encoding="utf-8"))
+        cases = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
     except (OSError, UnicodeError, ValueError) as error:
         return [f"Cannot read evaluation JSON: {error}"]
 

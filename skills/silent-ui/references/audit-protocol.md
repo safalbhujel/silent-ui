@@ -12,8 +12,8 @@ Use a rendered view when available. Source inspection can establish some semanti
 
 | Severity | When to use it |
 | --- | --- |
-| High | A fake claim or control, an unnecessary section that impedes a primary task, or substantial leakage |
-| Medium | An avoidable panel, repeated headings, or narration that makes the interaction harder to scan |
-| Low | Minor copy repetition or decoration that slightly weakens hierarchy |
+| High | A primary task is blocked, a supported input is excluded, or a misleading claim or control affects a consequential decision |
+| Medium | People can finish the task, but irrelevant or unclear elements materially slow them down |
+| Low | A localized repetition or decoration slightly weakens hierarchy |
 
 A finding can record **location**, **observed element**, **user impact**, **severity**, **suggested disposition**, and the **exception or content to preserve**. Severity describes impact and does not authorize a deletion. Treat removal of accessibility, essential guidance, or approved content as a separate regression.

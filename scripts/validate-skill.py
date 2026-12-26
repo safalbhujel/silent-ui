@@ -19,6 +19,7 @@ NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LINK = re.compile(r"(?<!\\)\[[^\]\n]+\]\(\s*(<[^>\n]+>|[^\s)]+)")
 REFERENCE_LINK = re.compile(r"^ {0,3}\[[^\]]+\]:\s*(<[^>]+>|[^\s]+)", re.MULTILINE)
 PLACEHOLDER = re.compile(r"\b(?:TODO|FIXME|TBD)\b|\[(?:fill in|insert here|placeholder)\]", re.IGNORECASE)
+SINGLE_QUOTED = re.compile(r"'(?:[^']|'')*'")
 
 
 def markdown_prose(content: str) -> str:
@@ -61,9 +62,13 @@ def parse_metadata(content: str) -> tuple[dict[str, str], list[str]]:
             except ValueError:
                 errors.append(f"Invalid quoted value for {key}")
                 continue
-        elif value.startswith("'") and value.endswith("'") and len(value) >= 2:
+        elif SINGLE_QUOTED.fullmatch(value):
             value = value[1:-1].replace("''", "'")
-        elif value.startswith(("'", "[", "{", "|", ">")) or ": " in value or " #" in value:
+        elif (
+            value.startswith(("'", "[", "{", "|", ">", "#", "&", "*", "!", "@", "`", "%"))
+            or ": " in value
+            or " #" in value
+        ):
             errors.append(f"Expected a single plain or quoted value for {key}")
             continue
         fields[key] = value
@@ -83,13 +88,16 @@ def read_text(path: Path, errors: list[str]) -> str:
     return text
 
 
+def markdown_destinations(content: str) -> list[str]:
+    prose = markdown_prose(content)
+    return [destination.strip("<>") for destination in LINK.findall(prose) + REFERENCE_LINK.findall(prose)]
+
+
 def local_links(path: Path, content: str, root: Path) -> list[str]:
     errors = []
-    prose = markdown_prose(content)
-    destinations = LINK.findall(prose) + REFERENCE_LINK.findall(prose)
-    for destination in destinations:
+    for destination in markdown_destinations(content):
         try:
-            url = urlsplit(destination.strip("<>"))
+            url = urlsplit(destination)
             if url.scheme or url.netloc or not url.path:
                 continue
             target = (path.parent / unquote(url.path)).resolve()
@@ -117,15 +125,19 @@ def validate(directory: Path) -> list[str]:
         errors.append("Invalid skill name")
     elif name != root.name:
         errors.append("Skill name must match its directory")
-    if not 1 <= len(fields.get("description", "")) <= 1024:
+    if not 1 <= len(fields.get("description", "").strip()) <= 1024:
         errors.append("Description must be 1 to 1024 characters")
-    if fields.get("license", "MIT") != "MIT":
+    if fields.get("license") != "MIT":
         errors.append("Expected the MIT license identifier")
     read_text(root / "LICENSE", errors)
 
+    routes = {
+        destination.split("#", 1)[0].removeprefix("./")
+        for destination in markdown_destinations(content)
+    }
     for path in sorted((root / "references" / name for name in REQUIRED_REFERENCES)):
         source = read_text(path, errors)
-        if source and f"references/{path.name}" not in content:
+        if source and f"references/{path.name}" not in routes:
             errors.append(f"Missing reference route in SKILL.md: {path.name}")
 
     for path in sorted(root.rglob("*.md")):

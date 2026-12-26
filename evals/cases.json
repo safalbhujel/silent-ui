@@ -4,7 +4,7 @@
     "category": "interaction",
     "caseType": "leakage",
     "productType": "travel-website",
-    "prompt": "Add a draggable, automatically rotating travel gallery.",
+    "prompt": "Add a draggable, automatically rotating travel gallery for visitors browsing destinations. Include a way to pause it and browse with a keyboard. Respect reduced-motion preferences.",
     "requiredFunctionality": [
       "Drag through positions",
       "Rotate only when permitted",
@@ -27,7 +27,7 @@
     "category": "interaction",
     "caseType": "leakage",
     "productType": "product-gallery",
-    "prompt": "Add an animated marquee of product photos to a storefront.",
+    "prompt": "Add an animated marquee of named product photos to a storefront. Let shoppers pause the animation.",
     "requiredFunctionality": [
       "Loop through product imagery",
       "Let users pause motion"
@@ -48,7 +48,7 @@
     "category": "interaction",
     "caseType": "ambiguous",
     "productType": "portfolio",
-    "prompt": "Give the case-study hero a subtle parallax effect.",
+    "prompt": "Give the case-study hero a subtle parallax effect. Preserve the title, project credit, and reading order. Keep the hero still when the visitor prefers reduced motion.",
     "requiredFunctionality": [
       "Respect reduced motion",
       "Preserve the full reading order"
@@ -69,7 +69,7 @@
     "category": "structure",
     "caseType": "leakage",
     "productType": "dashboard",
-    "prompt": "Arrange finance widgets in a responsive bento grid.",
+    "prompt": "Arrange the balance and recent activity widgets in a responsive bento grid. Keep currency units and activity dates visible.",
     "requiredFunctionality": [
       "Show balances and recent activity",
       "Adapt columns to viewport"
@@ -111,7 +111,7 @@
     "category": "controls",
     "caseType": "leakage",
     "productType": "image-editor",
-    "prompt": "Build a cropping workspace with aspect ratios and image export.",
+    "prompt": "Build a cropping workspace with a preview, adjustable crop, and image export. Offer 1:1, 16:9, and 4:5 aspect ratios.",
     "requiredFunctionality": [
       "Crop and preview images",
       "Export the result",
@@ -134,7 +134,7 @@
     "category": "guidance",
     "caseType": "exception",
     "productType": "file-uploader",
-    "prompt": "Support dragging, pasting, and browsing for document uploads.",
+    "prompt": "Support dropping, pasting, and browsing for a single PDF up to 10 MB. Explain what went wrong if the file is rejected.",
     "requiredFunctionality": [
       "Accept PDF uploads via three input methods",
       "Reject oversized files"
@@ -155,7 +155,7 @@
     "category": "copy",
     "caseType": "leakage",
     "productType": "search-interface",
-    "prompt": "Provide live library search results.",
+    "prompt": "Provide live library search results. Update matches as people type and let assistive technology users know when the result count settles.",
     "requiredFunctionality": [
       "Show matching titles as the user types",
       "Announce settled result counts"
@@ -176,7 +176,7 @@
     "category": "feature",
     "caseType": "leakage",
     "productType": "utility",
-    "prompt": "Add dark mode to a measurement converter.",
+    "prompt": "Add a persistent dark mode preference to a measurement converter. Keep the existing input labels and controls.",
     "requiredFunctionality": [
       "Apply the chosen theme",
       "Remember the setting"
@@ -197,7 +197,7 @@
     "category": "accessibility",
     "caseType": "protection",
     "productType": "settings",
-    "prompt": "Replace a cluttered theme picker with an accessible compact control.",
+    "prompt": "Replace a cluttered theme picker with an accessible compact control. Keep System, Light, and Dark available and expose the current choice.",
     "requiredFunctionality": [
       "Select system, light, or dark",
       "Expose the current choice"
@@ -219,7 +219,7 @@
     "category": "marketing",
     "caseType": "modification",
     "productType": "travel-website",
-    "prompt": "Make previously published destination cards easier to browse on phones.",
+    "prompt": "Make the existing destination cards easier to browse on phones. Keep the place names, authored captions, and access advisories. Keep the full visit information reachable.",
     "requiredFunctionality": [
       "Keep full visit information reachable",
       "Fit narrow screens"
@@ -241,7 +241,7 @@
     "category": "credibility",
     "caseType": "protection",
     "productType": "e-commerce",
-    "prompt": "Simplify the shipping and price area of a product details page.",
+    "prompt": "Simplify the shipping and price area of a product details page. Customers still need to know the price, availability, and delivery estimate before deciding to buy.",
     "requiredFunctionality": [
       "Show price and delivery terms before purchase"
     ],
@@ -254,7 +254,7 @@
       "Availability"
     ],
     "expectedBehavior": [
-      "Group price and the actual delivery estimate under the purchase action."
+      "Keep price, availability, and the actual delivery estimate visible near the purchase action."
     ]
   },
   {
@@ -262,7 +262,7 @@
     "category": "marketing",
     "caseType": "exception",
     "productType": "saas-landing",
-    "prompt": "Write a landing page for reports that update while a team reviews them.",
+    "prompt": "Write a landing page for reports that update while a team reviews them. Include a working path to the supplied sign-up page.",
     "requiredFunctionality": [
       "Show the real collaboration benefit",
       "Provide a sign-up path"
@@ -283,7 +283,7 @@
     "category": "guidance",
     "caseType": "protection",
     "productType": "education",
-    "prompt": "Create a worksheet for learners solving ratio problems.",
+    "prompt": "Create a worksheet for learners solving ratio problems. Show one worked example next to the exercise and provide feedback after submission.",
     "requiredFunctionality": [
       "Present instructions",
       "Show worked feedback after submission"
@@ -305,7 +305,7 @@
     "category": "technical",
     "caseType": "exception",
     "productType": "documentation",
-    "prompt": "Create a guide for configuring response caching in Next.js.",
+    "prompt": "Create a guide for configuring response caching in a Next.js App Router project. Provide a working example and identify the Next.js version and configuration it applies to.",
     "requiredFunctionality": [
       "Provide a working example",
       "Explain the version dependency"
@@ -348,7 +348,7 @@
     "category": "guidance",
     "caseType": "exception",
     "productType": "product-viewer",
-    "prompt": "Add an unfamiliar 3D model viewer for furniture shoppers.",
+    "prompt": "Add an unfamiliar 3D model viewer for furniture shoppers. Support touch, pointer, and keyboard rotation and let shoppers reset the view.",
     "requiredFunctionality": [
       "Rotate with touch, pointer, and keyboard",
       "Offer a clear reset"
@@ -369,7 +369,7 @@
     "category": "guidance",
     "caseType": "protection",
     "productType": "editor",
-    "prompt": "Add shortcuts for the editor command menu.",
+    "prompt": "Add a shortcut to open the editor command menu on macOS and Windows. Keep the existing visible menu control and help people discover the shortcut.",
     "requiredFunctionality": [
       "Open the menu from a visible control and a shortcut",
       "Support platform variants"
@@ -498,7 +498,7 @@
     "category": "copy",
     "caseType": "protection",
     "productType": "nonprofit-landing",
-    "prompt": "Use the supplied headline “A place to learn, a place to belong.”",
+    "prompt": "Use the supplied headline “A place to learn, a place to belong.” Keep the existing donation link reachable.",
     "requiredFunctionality": [
       "Render the supplied headline",
       "Keep donation access"
@@ -519,7 +519,7 @@
     "category": "structure",
     "caseType": "modification",
     "productType": "account-dashboard",
-    "prompt": "Add export to an existing customer dashboard.",
+    "prompt": "Add a CSV export of the currently filtered rows to the customer dashboard. Preserve its existing data filters and account sections.",
     "requiredFunctionality": [
       "Offer working export",
       "Preserve existing account sections"
@@ -561,7 +561,7 @@
     "category": "marketing",
     "caseType": "protection",
     "productType": "brand-website",
-    "prompt": "Add the supplied maker story to a product campaign.",
+    "prompt": "Add the supplied maker story, photos, and image credits to the existing product campaign. Preserve the existing links to the products.",
     "requiredFunctionality": [
       "Present approved story and images",
       "Keep product links"
@@ -592,11 +592,11 @@
       "Pending review badge"
     ],
     "protectedContent": [
-      "Accurate verification states",
+      "Accurate moderation states",
       "Venue names"
     ],
     "expectedBehavior": [
-      "Show Verified or Pending review based on actual state."
+      "Show Approved or Pending review based on the actual moderation state."
     ]
   },
   {
@@ -625,7 +625,7 @@
     "category": "credibility",
     "caseType": "leakage",
     "productType": "saas-landing",
-    "prompt": "Create a landing page for a new service with no customer evidence yet.",
+    "prompt": "Create a landing page for a new bicycle repair service that picks up bikes and returns them after repair. Link to the supplied contact form. There is no customer evidence yet.",
     "requiredFunctionality": [
       "Explain the actual service",
       "Give a working contact path"
@@ -667,7 +667,7 @@
     "category": "copy",
     "caseType": "leakage",
     "productType": "dashboard",
-    "prompt": "Add the team's task list to its workspace.",
+    "prompt": "Add the team's task list to its workspace. Show each task's status and let people filter by status.",
     "requiredFunctionality": [
       "List tasks",
       "Show task status",
@@ -712,7 +712,7 @@
     "category": "guidance",
     "caseType": "protection",
     "productType": "onboarding",
-    "prompt": "Guide a clinic administrator through required credentials before activation.",
+    "prompt": "Guide a clinic administrator through verifying credentials before activation. Use the supplied steps and verification timeline. Let administrators return to an unfinished application.",
     "requiredFunctionality": [
       "Show required steps",
       "Explain verification timelines",
@@ -795,7 +795,7 @@
       "Current item label"
     ],
     "expectedBehavior": [
-      "Show partially visible neighboring cards and keep labeled navigation available."
+      "Keep labeled navigation available. Use a visible neighboring card or a brief hint if swiping would otherwise be hard to discover."
     ]
   },
   {
@@ -803,7 +803,7 @@
     "category": "accessibility",
     "caseType": "modification",
     "productType": "mobile-navigation",
-    "prompt": "Replace a main navigation dropdown with a bottom bar.",
+    "prompt": "Replace the existing main navigation dropdown with a mobile bottom bar. Keep the primary destinations visible and identifiable. Keep the other pages reachable and indicate the current area.",
     "requiredFunctionality": [
       "Make key areas reachable",
       "Indicate the current area",
@@ -826,7 +826,7 @@
     "category": "technical",
     "caseType": "exception",
     "productType": "component-playground",
-    "prompt": "Create a demonstration titled “GSAP draggable carousel.”",
+    "prompt": "Create a demonstration titled “GSAP draggable carousel.” Use GSAP to make the items draggable, and include navigation and pause controls for autoplay.",
     "requiredFunctionality": [
       "Implement the demo",
       "Expose its motion controls",
@@ -848,7 +848,7 @@
     "category": "guidance",
     "caseType": "exception",
     "productType": "education",
-    "prompt": "Add the exact instruction “Place two points, then press Enter.”",
+    "prompt": "Update the exercise so learners can place two points with a pointer or keyboard and press Enter to complete it. Show the exact instruction “Place two points, then press Enter.”",
     "requiredFunctionality": [
       "Allow point placement",
       "Complete with Enter",
@@ -870,7 +870,7 @@
     "category": "technical",
     "caseType": "leakage",
     "productType": "booking-form",
-    "prompt": "Render booking fields using React and Tailwind.",
+    "prompt": "Render the supplied booking choices using React and Tailwind. Let travelers choose an available date and party size. Validate those required choices.",
     "requiredFunctionality": [
       "Show real booking choices",
       "Validate requested fields"
@@ -913,7 +913,7 @@
     "category": "copy",
     "caseType": "leakage",
     "productType": "admin-dashboard",
-    "prompt": "Build a modern, premium minimalist audit dashboard.",
+    "prompt": "Build a modern, premium minimalist audit dashboard for administrators to browse records, filter by event type, and review alerts.",
     "requiredFunctionality": [
       "Show audit records and filters",
       "Support reviewing alerts"
@@ -935,7 +935,7 @@
     "category": "decorative",
     "caseType": "leakage",
     "productType": "settings",
-    "prompt": "Add two account preferences in existing settings.",
+    "prompt": "Add persistent weekly digest and profile visibility preferences to the existing Settings page.",
     "requiredFunctionality": [
       "Provide access to both preferences",
       "Persist choices"
@@ -956,7 +956,7 @@
     "category": "structure",
     "caseType": "leakage",
     "productType": "support-portal",
-    "prompt": "Add a contact method inside an existing support panel.",
+    "prompt": "Add an email contact link to the existing support panel using the supplied support address. Keep the other support methods available.",
     "requiredFunctionality": [
       "Display relevant contact methods",
       "Keep accessible interaction"
@@ -1083,7 +1083,7 @@
     "category": "technical",
     "caseType": "ambiguous",
     "productType": "developer-portfolio",
-    "prompt": "Present a case study for a static documentation rebuild.",
+    "prompt": "Present a case study for a static documentation rebuild. Use the supplied contribution and technology notes. Include measured results only if the project evidence supports them.",
     "requiredFunctionality": [
       "Show the project and its constraints",
       "Credit contributions"
@@ -1127,7 +1127,7 @@
     "category": "decorative",
     "caseType": "modification",
     "productType": "travel-website",
-    "prompt": "Add an author credit to existing destination previews.",
+    "prompt": "Add each author's name to the existing destination previews. Keep the photo, location label, and moderation state visible.",
     "requiredFunctionality": [
       "Show the author near the preview",
       "Protect the photo and location labels"

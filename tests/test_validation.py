@@ -44,6 +44,19 @@ class SkillValidationTests(unittest.TestCase):
         (self.folder / "LICENSE").unlink()
         self.assertIn("Missing or unreadable file: LICENSE", SKILL["validate"](self.folder))
 
+    def test_missing_license_metadata(self):
+        self.write()
+        source = self.entry.read_text(encoding="utf-8").replace("license: MIT\n", "")
+        self.entry.write_text(source, encoding="utf-8")
+        self.assertIn("Expected the MIT license identifier", SKILL["validate"](self.folder))
+
+    def test_invalid_quoted_description(self):
+        self.write(description="'First' 'Second'")
+        errors = SKILL["validate"](self.folder)
+        self.assertIn("Expected a single plain or quoted value for description", errors)
+        self.write(description='"  "')
+        self.assertIn("Description must be 1 to 1024 characters", SKILL["validate"](self.folder))
+
     def test_invalid_and_mismatched_name(self):
         self.write(name="silent--ui")
         self.assertIn("Invalid skill name", SKILL["validate"](self.folder))
@@ -77,6 +90,11 @@ class SkillValidationTests(unittest.TestCase):
         self.write(body=self.body + "\n[Outside](../other.md)\n")
         self.assertTrue(any("out-of-package" in error for error in SKILL["validate"](self.folder)))
 
+    def test_fenced_reference_is_not_a_route(self):
+        route = "- [Guide](references/decision-rules.md)"
+        self.write(body=self.body.replace(route, f"```md\n{route}\n```"))
+        self.assertIn("Missing reference route in SKILL.md: decision-rules.md", SKILL["validate"](self.folder))
+
 
 class EvaluationValidationTests(unittest.TestCase):
     def setUp(self):
@@ -106,6 +124,14 @@ class EvaluationValidationTests(unittest.TestCase):
         errors = EVALS["validate"](self.path, minimum=1)
         self.assertTrue(any("duplicate id" in error for error in errors))
         self.assertTrue(any("duplicate prompt" in error for error in errors))
+
+    def test_duplicate_json_field(self):
+        self.path.write_text(
+            '[{"id":"overwritten",' + json.dumps(self.case)[1:] + "]",
+            encoding="utf-8",
+        )
+        errors = EVALS["validate"](self.path, minimum=1)
+        self.assertIn("Cannot read evaluation JSON: Duplicate evaluation field: id", errors)
 
     def test_invalid_category_and_required_fields(self):
         self.case.update(category=[], caseType="unrecognized", protectedContent=[], requiredFunctionality=[""])

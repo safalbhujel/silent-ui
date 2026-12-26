@@ -1,27 +1,5 @@
 "use strict";
 
-// Set after a public GitHub repository exists. See the release instructions.
-const publishedRepository = "";
-const projectSource = publishedRepository || ".";
-const commands = {
-  local: `npx skills add ${projectSource} --skill silent-ui`,
-  global: `npx skills add ${projectSource} --skill silent-ui -g`,
-};
-
-for (const command of document.querySelectorAll("[data-command]")) {
-  command.textContent = commands[command.dataset.command];
-}
-
-if (/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(publishedRepository)) {
-  for (const link of document.querySelectorAll("[data-repository-link]")) {
-    link.href = `https://github.com/${publishedRepository}`;
-    link.hidden = false;
-  }
-  document.querySelector(".command-note").textContent = "Run from the project where you use your coding agent.";
-  document.querySelector("#install-title + p").textContent =
-    "Install into a project or make the skill available across projects.";
-}
-
 const root = document.documentElement;
 const themeButton = document.querySelector("#theme");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -45,11 +23,13 @@ themeButton.addEventListener("click", () => {
 });
 systemTheme.addEventListener("change", syncThemeButton);
 syncThemeButton();
+themeButton.hidden = false;
 
 const copyFeedback = document.querySelector("#copy-feedback");
 const manualCopy = document.querySelector("#copy-manual");
 const copyField = document.querySelector("#copy-field");
 const copyTimers = new WeakMap();
+let latestCopy = 0;
 
 for (const button of document.querySelectorAll("[data-copy]")) {
   const actionName = button.getAttribute("aria-label");
@@ -59,23 +39,31 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   }
 
   button.addEventListener("click", async () => {
-    const command = commands[button.dataset.copy];
+    const request = ++latestCopy;
+    const commandBlock = button.closest(".command");
+    const command = commandBlock.querySelector("code").textContent.trim();
     clearTimeout(copyTimers.get(button));
+    showCopyState("Copy");
+    copyFeedback.textContent = "";
     try {
       await navigator.clipboard.writeText(command);
-      manualCopy.hidden = true;
-      copyFeedback.textContent = "Installation command copied.";
-      showCopyState("Copied");
-      copyTimers.set(button, setTimeout(() => showCopyState("Copy"), 1600));
     } catch {
+      if (request !== latestCopy) return;
+      commandBlock.after(manualCopy);
       copyField.value = command;
       manualCopy.hidden = false;
-      copyFeedback.textContent = "Clipboard is unavailable. Copy the selected command.";
-      showCopyState("Select");
       copyField.focus();
       copyField.select();
+      return;
     }
+    if (request !== latestCopy) return;
+    if (document.activeElement === copyField) button.focus();
+    manualCopy.hidden = true;
+    copyFeedback.textContent = "Installation command copied.";
+    showCopyState("Copied");
+    copyTimers.set(button, setTimeout(() => showCopyState("Copy"), 1600));
   });
+  button.hidden = false;
 }
 
 const demo = document.querySelector("#demo");
@@ -83,9 +71,9 @@ const example = document.querySelector("#example");
 const comparisonNote = document.querySelector("#comparison-note");
 const exampleState = { gallery: 0, dashboard: "week", editor: "square", landing: false, portfolio: 0, search: "" };
 const scenes = [
-  { name: "Ochre Ridge", region: "North trail", file: "ochre" },
-  { name: "Juniper Pass", region: "West trail", file: "juniper" },
-  { name: "Stillwater", region: "Lakeside trail", file: "stillwater" },
+  { name: "Ochre Ridge", region: "North trail", file: "ochre", alt: "Layers of rust-colored hills beneath a pale sun" },
+  { name: "Juniper Pass", region: "West trail", file: "juniper", alt: "Green hills and a striped meadow beneath a pale sun" },
+  { name: "Stillwater", region: "Lakeside trail", file: "stillwater", alt: "Blue ridges around a band of still water" },
 ];
 const projects = [
   { name: "Type in Transit", detail: "A set of wayfinding posters using condensed type and repeated color blocks.", credit: "Sample project · lettering and layout" },
@@ -96,7 +84,7 @@ const books = ["The Left Hand of Darkness", "The Dispossessed", "A Wizard of Ear
 const comparisons = {
   gallery: {
     leak: ["Interactive circular gallery", "GSAP-powered experience. Drag to interact."],
-    note: "Captions identify the places. Neighboring controls make browsing discoverable.",
+    note: "Captions identify the places. Previous and Next provide an alternative to dragging.",
     render: renderGallery,
   },
   dashboard: {
@@ -147,16 +135,17 @@ function renderExample() {
 function renderGallery(container) {
   container.innerHTML = `
     <h3>Field trails</h3>
-    <div class="demo-gallery" role="group" aria-label="Trail gallery" tabindex="0">
+    <p class="helper" id="gallery-hint">Swipe or drag the image, or use the arrow keys on the gallery.</p>
+    <div class="demo-gallery" role="group" aria-label="Trail gallery" aria-describedby="gallery-hint" tabindex="0">
       <figure>
         <img width="600" height="275" draggable="false" alt="">
-        <figcaption aria-live="polite"></figcaption>
+        <figcaption aria-live="polite" aria-atomic="true"></figcaption>
       </figure>
     </div>
     <div class="demo-actions">
       <button type="button" data-step="-1">Previous</button>
       <button type="button" data-step="1">Next</button>
-      <span class="gallery-position"></span>
+      <span class="gallery-position" aria-hidden="true"></span>
     </div>`;
   const track = container.querySelector(".demo-gallery");
   const image = track.querySelector("img");
@@ -168,11 +157,14 @@ function renderGallery(container) {
     exampleState.gallery = (exampleState.gallery + step + scenes.length) % scenes.length;
     const scene = scenes[exampleState.gallery];
     image.src = `./assets/${scene.file}.png`;
-    image.alt = `Illustrated landscape for ${scene.name}`;
+    image.alt = scene.alt;
     const region = document.createElement("span");
     region.textContent = scene.region;
-    caption.replaceChildren(scene.name, region);
-    position.textContent = `${exampleState.gallery + 1} of ${scenes.length}`;
+    const progress = document.createElement("span");
+    progress.className = "visually-hidden";
+    progress.textContent = `${exampleState.gallery + 1} of ${scenes.length}`;
+    caption.replaceChildren(scene.name, region, progress);
+    position.textContent = progress.textContent;
   }
 
   for (const button of container.querySelectorAll("[data-step]")) {
@@ -204,7 +196,13 @@ function renderGallery(container) {
     if (gesture.active && Math.abs(dx) > 35) show(dx < 0 ? 1 : -1);
     gesture = null;
   });
-  track.addEventListener("pointercancel", () => { gesture = null; });
+  function resetGesture(event) {
+    if (gesture?.id === event.pointerId) gesture = null;
+  }
+  track.addEventListener("pointercancel", resetGesture);
+  track.addEventListener("lostpointercapture", (event) => {
+    if (event.target === track) resetGesture(event);
+  });
   show(0);
 }
 
@@ -217,11 +215,11 @@ function renderDashboard(container) {
       <span>Sample data</span>
     </div>
     <p class="visit-total" role="status"></p>
-    <div class="chart" aria-hidden="true"></div>`;
+    <div class="chart" role="img"></div>`;
   const period = container.querySelector("select");
   const totals = container.querySelector(".visit-total");
   const chart = container.querySelector(".chart");
-  const series = { week: [51, 74, 45, 63, 81, 39, 64], month: [211, 291, 266, 321, 305, 382, 131] };
+  const series = { week: [51, 74, 45, 63, 81, 39, 64], month: [211, 291, 266, 321, 305, 513] };
   period.value = exampleState.dashboard;
 
   function show() {
@@ -229,10 +227,13 @@ function renderDashboard(container) {
     const values = series[period.value];
     const visits = values.reduce((total, value) => total + value, 0);
     totals.textContent = `${visits.toLocaleString("en")} visits`;
+    const interval = period.value === "week" ? "day" : "five-day period";
+    chart.setAttribute("aria-label", `Visits per ${interval}, oldest to newest: ${values.join(", ")}`);
+    const maximum = Math.max(...values);
     chart.replaceChildren(...values.map((value) => {
       const bar = document.createElement("span");
       bar.className = "bar";
-      bar.style.height = `${5 * value / Math.max(...values)}rem`;
+      bar.style.height = `${5 * value / maximum}rem`;
       return bar;
     }));
   }
@@ -354,11 +355,12 @@ for (const toggle of document.querySelectorAll('input[name="comparison"]')) {
   toggle.addEventListener("change", renderExample);
 }
 renderExample();
+document.querySelector(".comparison-frame").hidden = false;
 
 const scenarios = [
   ["Travel gallery", "Visitors are choosing a destination in a familiar photo gallery with visible arrows.", "GSAP-powered gallery", "Remove", "The library name does not guide destination browsing. Preserve the arrow controls, captions, and any necessary pause control."],
   ["3D product viewer", "Shoppers are seeing a custom furniture viewer for the first time.", "Drag to rotate. You can also use the arrow keys.", "Keep", "The gesture and its keyboard equivalent are hard to infer here. Keep the short hint within reach of the viewer."],
-  ["First upload", "A document uploader accepts PDF files under 10 MB and supports pasting.", "Upload your files here", "Refine", "Name the supported type, limit, and useful alternative. Try “Drop or paste a PDF up to 10 MB, or browse.”"],
+  ["First upload", "A document uploader accepts PDF files up to 10 MB and supports pasting.", "Upload your files here", "Refine", "Name the supported type, limit, and useful alternative. Try “Drop or paste a PDF up to 10 MB, or browse.”"],
   ["Learning CSS", "A tutorial shows how a dashboard layout adapts with CSS Grid.", "Responsive CSS Grid layout", "Keep", "The technique is the subject of the lesson. The heading identifies what the reader is learning."],
   ["Checkout", "A customer needs to review the fees before confirming payment.", "Estimated tax and delivery", "Keep", "A buying decision depends on these costs. Keep the breakdown readable near the total."],
   ["Existing registration form", "The page already has a visible submit button labeled Create account.", "Click the button below to create your account", "Remove", "The sentence repeats a clear button label. Preserve eligibility and account requirements that users still need."],
@@ -394,3 +396,4 @@ for (const button of choices) {
   });
 }
 showScenario();
+document.querySelector(".playground").hidden = false;

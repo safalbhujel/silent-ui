@@ -1,6 +1,6 @@
 # Evaluation results
 
-Paired model evaluations are pending. The cases and rubric are ready for use, and local structural checks do not yield a Silent UI Score.
+A [ten-case paired evaluation](../paired-evaluation.md) records generated outputs, rubric scores, regressions, and a follow-up on three cases. The complete 53-case suite remains available for broader testing.
 
 For each run, record the commit, date, case, trial, host and model versions, settings, enabled skills, starting artifacts, grader, and output locations. Include each rubric score with evidence, any critical failures, test coverage, and limitations.
 

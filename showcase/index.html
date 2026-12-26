@@ -24,23 +24,23 @@
         <a href="#examples">Examples</a>
         <a href="#playground">Playground</a>
         <a href="#installation">Install</a>
-        <a href="../README.md">Docs</a>
-        <a data-repository-link hidden>GitHub</a>
+        <a href="../README.md" download title="Download README.md">Docs</a>
+        <a href="https://github.com/safalbhujel/silent-ui">GitHub</a>
       </nav>
-      <button type="button" class="theme" id="theme" aria-pressed="false"><span aria-hidden="true" class="theme-symbol"></span> Dark mode</button>
+      <button type="button" class="theme" id="theme" aria-pressed="false" hidden><span aria-hidden="true" class="theme-symbol"></span> Dark mode</button>
     </div>
   </header>
 
-  <main class="shell" id="main">
+  <main class="shell" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="intro">
       <div class="hero-copy">
         <h1 id="intro">Your prompt is not your product<span>.</span></h1>
         <p>Silent UI helps coding agents build the interface people need without repeating the development brief on screen.</p>
         <div class="command">
-          <code data-command="local">npx skills add . --skill silent-ui</code>
-          <button type="button" data-copy="local" aria-label="Copy local installation command">Copy</button>
+          <code>npx skills add safalbhujel/silent-ui --skill silent-ui</code>
+          <button type="button" data-copy aria-label="Copy installation command" hidden>Copy</button>
         </div>
-        <p class="command-note">Run from the Silent UI repository.</p>
+        <p class="command-note">Run from the project where you use your coding agent.</p>
       </div>
       <figure class="translation" aria-label="A brief for live search becomes a search field and results.">
         <div class="translation-card translation-brief">
@@ -61,9 +61,10 @@
     <section class="section comparison" id="examples" aria-labelledby="examples-title">
       <div class="section-heading">
         <h2 id="examples-title">See the difference</h2>
-        <p>Six sample interfaces. Try the controls in either version.</p>
+        <p>Six hand-built examples. Try the controls in either version.</p>
       </div>
-      <div class="comparison-frame">
+      <noscript><p>Enable JavaScript to try the examples.</p></noscript>
+      <div class="comparison-frame" hidden>
         <div class="comparison-toolbar">
           <label for="example">Example</label>
           <select id="example">
@@ -90,7 +91,8 @@
         <h2 id="playground-title">Would you keep it?</h2>
         <p>Decide what the interface needs, then compare your choice with the reasoning.</p>
       </div>
-      <div class="playground">
+      <noscript><p>Enable JavaScript to try the scenarios.</p></noscript>
+      <div class="playground" hidden>
         <div class="question">
           <label for="scenario">Scenario</label>
           <select id="scenario"></select>
@@ -119,21 +121,21 @@
     <section class="section installation" id="installation" aria-labelledby="install-title">
       <div class="section-heading">
         <h2 id="install-title">Install Silent UI</h2>
-        <p>Run from the Silent UI repository. From another project, use the path to your Silent UI checkout in place of the dot.</p>
+        <p>Install into a project or make the skill available across projects.</p>
       </div>
       <div class="install-grid">
         <div>
           <h3>Project</h3>
-          <div class="command"><code data-command="local">npx skills add . --skill silent-ui</code><button type="button" data-copy="local" aria-label="Copy project installation command">Copy</button></div>
+          <div class="command"><code>npx skills add safalbhujel/silent-ui --skill silent-ui</code><button type="button" data-copy aria-label="Copy project installation command" hidden>Copy</button></div>
         </div>
         <div>
           <h3>Global</h3>
-          <div class="command"><code data-command="global">npx skills add . --skill silent-ui -g</code><button type="button" data-copy="global" aria-label="Copy global installation command">Copy</button></div>
+          <div class="command"><code>npx skills add safalbhujel/silent-ui --skill silent-ui -g</code><button type="button" data-copy aria-label="Copy global installation command" hidden>Copy</button></div>
         </div>
       </div>
       <p class="usage">Try asking your coding agent <q>Use Silent UI to add a search filter and preserve the existing empty state.</q></p>
-      <p><a href="../README.md">Installation guide and compatibility</a></p>
-      <div class="copy-feedback" id="copy-feedback" role="status"></div>
+      <p><a href="../README.md" download>Download the installation guide (.md)</a></p>
+      <div class="visually-hidden" id="copy-feedback" role="status"></div>
       <div class="copy-manual" id="copy-manual" hidden>
         <label for="copy-field">Copy the selected command manually</label>
         <input type="text" id="copy-field" readonly>
@@ -143,7 +145,7 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <span>Silent UI by safalbhujel</span>
-      <div><a href="../README.md">Docs</a><a href="../evals/README.md">Evaluations</a><a href="../LICENSE">MIT license</a><a data-repository-link hidden>GitHub</a></div>
+      <div><a href="../README.md" download title="Download README.md">Docs</a><a href="../evals/README.md" download title="Download the evaluation guide">Evaluations</a><a href="../LICENSE" download>MIT license</a><a href="https://github.com/safalbhujel/silent-ui">GitHub</a></div>
     </div>
   </footer>
 </body>
